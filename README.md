@@ -23,22 +23,13 @@ QA checks desktop/mobile rendering, horizontal overflow, depth response, reduced
 
 # Fiqri Apriandi — Cinematic Portfolio Preview
 
-A responsive, cinematic portfolio for Fiqri Apriandi. **V1.5** contains 15 project cards including A-CLUB Wrapped 2025 (TRIV Premiere removed), the exact four selected Highlights, native-aspect video thumbnails, three event case studies, and genuine Age of Chaos / Counter Trend event photography.
+A responsive, cinematic portfolio for Fiqri Apriandi. **V2.0** retains the blue/charcoal visual identity and 15 project cards while clarifying professional positioning, employer/client contact paths, project summaries and search indexing.
 
-## Preview website
+## Live website
 
-After enabling GitHub Pages, the preview address will be:
+The custom domain is **https://fiqriapriandi.art/** and is configured in `CNAME`. The root `robots.txt` allows indexing and points crawlers to `sitemap.xml`. Search engines may take time to recrawl after the metadata change.
 
-https://traff22.github.io/fiqri-portfolio/
-
-### Enable GitHub Pages (once)
-
-1. Open the repository **Settings → Pages**.
-2. Under **Build and deployment**, select **Deploy from a branch**.
-3. Set **Branch: main**, folder **/(root)**, then **Save**.
-4. Check the **Actions** tab or return to **Settings → Pages** for the published URL.
-
-This is the staging **preview** (photos are public because this is a public repository). The HTML currently includes `noindex, nofollow` so placeholder art does not get indexed by search engines. Remove this only after the final portfolio assets are approved.
+GitHub Pages should publish the root of the `main` branch with the custom domain configured under **Settings → Pages**. Review a pull request on a branch preview before merging production changes. Project videos are embedded from their published YouTube URLs; event photos stored in this public repository are publicly accessible.
 
 ## Local preview
 
