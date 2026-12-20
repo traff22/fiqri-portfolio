@@ -1,3 +1,9 @@
+## Portfolio V2.0 — hiring and client clarity
+
+The V2.0 pass keeps the existing cinematic visual identity while making the site easier to understand and contact from. It updates the page title, description, Open Graph and Person metadata; enables indexing; adds `robots.txt` and `sitemap.xml`; clarifies full-time remote and freelance availability; creates separate employer and client contact paths; improves project summaries; and changes the Chapter One player to a curated widescreen excerpt sequence rather than presenting it as a finished 60-second reel. No client performance metrics or unsupported claims have been added.
+
+The site uses Indonesia rather than a city-specific location in its primary SEO copy. Update that if the public location should be more specific. A downloadable CV has not been added because no approved CV file was available in this repository.
+
 ## Editorial motion refinement — V1.8
 
 The blue/charcoal design, typography, projects, video playback and case-study layouts stay intact. Lightweight editor-inspired background particles now use SVG keyframe diamonds, focus and crop marks, film perforations, timeline ticks and waveform motifs.
@@ -17,22 +23,13 @@ QA checks desktop/mobile rendering, horizontal overflow, depth response, reduced
 
 # Fiqri Apriandi — Cinematic Portfolio Preview
 
-A responsive, cinematic portfolio for Fiqri Apriandi. **V1.5** contains 15 project cards including A-CLUB Wrapped 2025 (TRIV Premiere removed), the exact four selected Highlights, native-aspect video thumbnails, three event case studies, and genuine Age of Chaos / Counter Trend event photography.
+A responsive, cinematic portfolio for Fiqri Apriandi. **V2.0** retains the blue/charcoal visual identity and 15 project cards while clarifying professional positioning, employer/client contact paths, project summaries and search indexing.
 
-## Preview website
+## Live website
 
-After enabling GitHub Pages, the preview address will be:
+The custom domain is **https://fiqriapriandi.art/** and is configured in `CNAME`. The root `robots.txt` allows indexing and points crawlers to `sitemap.xml`. Search engines may take time to recrawl after the metadata change.
 
-https://traff22.github.io/fiqri-portfolio/
-
-### Enable GitHub Pages (once)
-
-1. Open the repository **Settings → Pages**.
-2. Under **Build and deployment**, select **Deploy from a branch**.
-3. Set **Branch: main**, folder **/(root)**, then **Save**.
-4. Check the **Actions** tab or return to **Settings → Pages** for the published URL.
-
-This is the staging **preview** (photos are public because this is a public repository). The HTML currently includes `noindex, nofollow` so placeholder art does not get indexed by search engines. Remove this only after the final portfolio assets are approved.
+GitHub Pages should publish the root of the `main` branch with the custom domain configured under **Settings → Pages**. For a local review of a branch, serve the repository root with the command in the Local preview section before merging. Project videos are embedded from their published YouTube URLs; event photos stored in this public repository are publicly accessible.
 
 ## Local preview
 
@@ -65,7 +62,7 @@ Then open http://localhost:4173 .
 3. In `index.html`, set `data-splash-src="assets/intro/splash.mp4"` on the `#intro` element.
 4. The splash is skippable and automatically bypassed for returning visitors within the current browser tab or users with reduced-motion preferences.
 
-**Important:** Project artworks and work descriptions are preview placeholders. Replace with authorized real case-study materials before using the website in job applications.
+**Portfolio content note:** Project cards link to the selected published videos and event documentation currently in the repository. The written summaries explain the format and scope of each piece; they do not claim unverified performance results. Add deeper case-study details only when the client brief, exact contribution and any publishable results are confirmed.
 
 ## Current gallery and event case studies (V1.1)
 

@@ -61,6 +61,19 @@ const fromCards=[...document.querySelectorAll("#work .work-card[data-status='pub
 }).filter(Boolean);
 const catalog=[...new Map([...fromCards,...extraFilms].map(x=>[x.id,x])).values()]
  .filter(item=>item.format!=="portrait"&&item.category!=="reels");
+// The sampler follows an intentional editorial order instead of shuffling projects.
+// Portrait-only projects stay in the gallery because the sampler frame is widescreen.
+const CURATED_SEQUENCE=[
+ "c7GCJP2GcEE", // Cinematic Mancing
+ "kEtoqcHMs1c", // Logistics 9: Product Showcase
+ "c9wCgrjlUhk", // Age of Chaos
+ "e4LDw8UeBVM", // Counter Trend
+ "ydwCKwjdPHI", // Heavenly Whisper
+ "X4biFwBPwRg", // Logistics 9: Yiwu Market Tour
+ "a4KcABEH4XI", // IHSG The Movie
+ "CNrT59yeqJo", // Podtrade: Suli
+ "GPOzjdHp2xA"  // Talking Head: Matarakyat
+];
 // The owner's own clips (10 s each, no audio). They count as the Know More
 // Bout Me film: same title, same YouTube id for the voxel monitor and the link.
 const NATIVE=[
@@ -70,8 +83,7 @@ const NATIVE=[
  {id:"about-4",category:"longform"}
 ].map(c=>({...c,title:"Know More Bout Me (2024)",youtube:OPENING_VIDEO_ID,native:true,format:"landscape",earliest:0,
  src:"assets/reel/"+c.id+".mp4",webm:"assets/reel/"+c.id+".webm",poster:"assets/reel/"+c.id+".jpg"}));
-const KNOW_MORE_ODDS=.35; // the YouTube cut of Know More joins a shuffle cycle only sometimes
-const openingFilm=NATIVE.find(c=>c.intro)||catalog.find(item=>item.id===OPENING_VIDEO_ID)||null;
+const openingFilm=catalog.find(item=>item.id==="c7GCJP2GcEE")||NATIVE.find(c=>c.intro)||catalog.find(item=>item.id===OPENING_VIDEO_ID)||null;
 const TOTAL=catalog.length+NATIVE.length;
 if(!catalog.length)return;
 stage.dataset.sourceCount=String(catalog.length);
@@ -125,21 +137,18 @@ function tick(now){
  clockRaf=requestAnimationFrame(tick);
 }
 function reshuffle(){
- bag=[...catalog.filter(x=>!failed.has(x.id)&&(x.id!==OPENING_VIDEO_ID||Math.random()<KNOW_MORE_ODDS)),
-  ...NATIVE.filter(x=>!failed.has(x.id))];
- for(let i=bag.length-1;i>0;i--){
-  const j=Math.floor(Math.random()*(i+1));
-  [bag[i],bag[j]]=[bag[j],bag[i]];
- }
+ const candidates=[...catalog,...NATIVE].filter(item=>!failed.has(item.id));
+ const byId=new Map(candidates.map(item=>[item.id,item]));
+ const ordered=CURATED_SEQUENCE.map(id=>byId.get(id)).filter(Boolean);
+ const used=new Set(ordered.map(item=>item.id));
+ // Any additional published work follows the featured sequence in source order.
+ bag=[...ordered,...candidates.filter(item=>!used.has(item.id))];
 }
 function pick(){
- // Always introduce Chapter One with the owner's animated intro (his own clip,
- // so it starts at once, with no YouTube player). Then everything shuffles.
+ // Open on the strongest featured widescreen project, then follow the curated edit.
  if(openingPending){
   openingPending=false;
   if(openingFilm&&!failed.has(openingFilm.id)){
-   // Shuffle first, then take the opening clip out, so it cannot come back
-   // as the second or third shot of the same cycle.
    if(!bag.length)reshuffle();
    bag=bag.filter(item=>item.id!==openingFilm.id);
    lastId=openingFilm.id;lastCategory=openingFilm.category;lastNative=Boolean(openingFilm.native);
@@ -148,13 +157,7 @@ function pick(){
  }
  if(!bag.length)reshuffle();
  if(!bag.length)return null;
- // vary the edit: a different film, a different kind, and not two of the
- // owner's own clips back to back
- const preferred=bag.find(x=>x.id!==lastId&&x.category!==lastCategory&&!(x.native&&lastNative));
- const mixed=bag.find(x=>x.id!==lastId&&!(x.native&&lastNative));
- const distinct=bag.find(x=>x.id!==lastId);
- const result=preferred||mixed||distinct||bag[0];
- bag.splice(bag.indexOf(result),1);
+ const result=bag.shift();
  lastId=result.id;lastCategory=result.category;lastNative=Boolean(result.native);
  return result;
 }
