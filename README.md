@@ -1,6 +1,6 @@
 ## Portfolio V2.0 — hiring and client clarity
 
-The V2.0 pass keeps the existing cinematic visual identity while making the site easier to understand and contact from. It updates the page title, description, Open Graph and Person metadata; enables indexing; adds `robots.txt` and `sitemap.xml`; clarifies full-time remote and freelance availability; creates separate employer and client contact paths; improves project summaries; and clarifies that the Chapter One player is a rotating excerpt montage rather than a finished 60-second showreel. No client performance metrics or unsupported claims have been added.
+The V2.0 pass keeps the existing cinematic visual identity while making the site easier to understand and contact from. It updates the page title, description, Open Graph and Person metadata; enables indexing; adds `robots.txt` and `sitemap.xml`; clarifies full-time remote and freelance availability; creates separate employer and client contact paths; improves project summaries; and changes the Chapter One player to a curated widescreen excerpt sequence rather than presenting it as a finished 60-second reel. No client performance metrics or unsupported claims have been added.
 
 The site uses Indonesia rather than a city-specific location in its primary SEO copy. Update that if the public location should be more specific. A downloadable CV has not been added because no approved CV file was available in this repository.
 
