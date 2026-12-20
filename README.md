@@ -1,3 +1,9 @@
+## Portfolio V2.0 — hiring and client clarity
+
+The V2.0 pass keeps the existing cinematic visual identity while making the site easier to understand and contact from. It updates the page title, description, Open Graph and Person metadata; enables indexing; adds `robots.txt` and `sitemap.xml`; clarifies full-time remote and freelance availability; creates separate employer and client contact paths; improves project summaries; and clarifies that the Chapter One player is a rotating excerpt montage rather than a finished 60-second showreel. No client performance metrics or unsupported claims have been added.
+
+The site uses Indonesia rather than a city-specific location in its primary SEO copy. Update that if the public location should be more specific. A downloadable CV has not been added because no approved CV file was available in this repository.
+
 ## Editorial motion refinement — V1.8
 
 The blue/charcoal design, typography, projects, video playback and case-study layouts stay intact. Lightweight editor-inspired background particles now use SVG keyframe diamonds, focus and crop marks, film perforations, timeline ticks and waveform motifs.
@@ -65,7 +71,7 @@ Then open http://localhost:4173 .
 3. In `index.html`, set `data-splash-src="assets/intro/splash.mp4"` on the `#intro` element.
 4. The splash is skippable and automatically bypassed for returning visitors within the current browser tab or users with reduced-motion preferences.
 
-**Important:** Project artworks and work descriptions are preview placeholders. Replace with authorized real case-study materials before using the website in job applications.
+**Portfolio content note:** Project cards link to the selected published videos and event documentation currently in the repository. The written summaries explain the format and scope of each piece; they do not claim unverified performance results. Add deeper case-study details only when the client brief, exact contribution and any publishable results are confirmed.
 
 ## Current gallery and event case studies (V1.1)
 
