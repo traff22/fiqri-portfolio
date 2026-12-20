@@ -29,7 +29,7 @@ A responsive, cinematic portfolio for Fiqri Apriandi. **V2.0** retains the blue/
 
 The custom domain is **https://fiqriapriandi.art/** and is configured in `CNAME`. The root `robots.txt` allows indexing and points crawlers to `sitemap.xml`. Search engines may take time to recrawl after the metadata change.
 
-GitHub Pages should publish the root of the `main` branch with the custom domain configured under **Settings → Pages**. Review a pull request on a branch preview before merging production changes. Project videos are embedded from their published YouTube URLs; event photos stored in this public repository are publicly accessible.
+GitHub Pages should publish the root of the `main` branch with the custom domain configured under **Settings → Pages**. For a local review of a branch, serve the repository root with the command in the Local preview section before merging. Project videos are embedded from their published YouTube URLs; event photos stored in this public repository are publicly accessible.
 
 ## Local preview
 
