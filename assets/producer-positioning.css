@@ -44,7 +44,7 @@
   margin:20px 0 0;padding:13px 16px;border-left:2px solid #8dbdff;
   background:#84b6f10b;color:#aebfd5;font-size:12px;line-height:1.65
 }
-#cinema-wrap .cinema-copy{top:4%}
+#cinema-wrap .cinema-copy{top:24px!important}
 @media(max-width:900px){
   .producer-process{grid-template-columns:repeat(2,minmax(0,1fr))}
   .producer-step{min-height:210px}
@@ -59,7 +59,7 @@
   .producer-step{min-height:0;padding:18px}
   .producer-step__label{margin:16px 0 8px}
   .producer-approach__note{font-size:11px}
-  #cinema-wrap .cinema-copy{top:5%}
+  #cinema-wrap .cinema-copy{top:16px!important}
 }
 @media(prefers-reduced-motion:reduce){
   .producer-step{box-shadow:none}
