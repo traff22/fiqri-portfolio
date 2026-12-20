@@ -30,11 +30,12 @@
 .section-header h2{margin:8px 0 0}
 .section-lead{margin:0;max-width:42ch;line-height:1.68}
 
-/* Chapter One: bring the film slightly closer to its editorial heading. */
+/* Give the cinematic heading real clearance below the fixed navigation. */
 #cinema-wrap{--fq-top:48%}
+#cinema-wrap .cinema-copy{top:clamp(108px,12vh,126px)!important}
 
-/* Hero: keep a deliberate gap between availability, headline and portrait. */
-.hero{padding-block:clamp(126px,11.5vw,154px) clamp(78px,7.2vw,96px)}
+/* Hero: leave a proper lower margin after the proof row and before the cut. */
+.hero{padding-block:clamp(126px,11.5vw,154px) clamp(120px,10vw,148px)}
 .hero-top{margin-bottom:clamp(20px,2.4vw,32px)}
 .hero-grid{gap:clamp(34px,4.2vw,64px)}
 .hero .actions{column-gap:clamp(16px,2vw,26px);row-gap:14px}
@@ -74,6 +75,13 @@
 /* About: keep the studio, biography, career history and AI note aligned. */
 #about.section{padding-block:var(--section-space)}
 #about .about-grid{gap:clamp(38px,5vw,68px)}
+#about .about-grid p{
+  max-width:54ch;
+  margin:0 0 20px;
+  font-size:clamp(17px,1.08vw,18.5px);
+  line-height:1.7;
+  letter-spacing:-.01em;
+}
 #about .career{margin-top:34px}
 #about .career-item{gap:clamp(16px,2vw,24px);padding:17px 0}
 #about .ai-note{
@@ -108,7 +116,9 @@
     --section-space:clamp(76px,9vw,94px);
     --section-gap:28px;
   }
-  .hero{padding-block:116px 70px}
+  .hero{padding-block:116px 98px}
+  #cinema-wrap .cinema-copy{top:clamp(104px,12vh,116px)!important}
+  #about .about-grid p{font-size:17.5px;line-height:1.68}
   .hero-grid{gap:26px}
   .producer-process{gap:14px}
   .producer-step{min-height:230px}
@@ -124,7 +134,9 @@
     --section-gap:25px;
     --card-inset:22px;
   }
-  .hero{padding-block:104px 60px}
+  .hero{padding-block:104px 82px}
+  #cinema-wrap .cinema-copy{top:clamp(96px,12vh,108px)!important}
+  #about .about-grid p{font-size:17px;line-height:1.65}
   .hero-top{margin-bottom:20px}
   .hero-grid{gap:20px}
   .hero .actions{gap:14px}
@@ -170,6 +182,6 @@
 /* Small phones: keep the site edge and card insets proportional. */
 @media(max-width:420px){
   :root{--page-gutter:16px;--card-inset:19px}
-  .hero{padding-block:98px 54px}
+  .hero{padding-block:98px 76px}
   #contact .contact-pathway{padding:20px 18px}
 }
