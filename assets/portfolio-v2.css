@@ -1,0 +1,100 @@
+/* Portfolio V2.0 — clearer pathways and hiring-first hierarchy.
+   Kept deliberately small so the existing cinematic system remains intact. */
+.hero .available {
+  max-width: 100%;
+  line-height: 1.45;
+}
+.hero .actions {
+  row-gap: 12px;
+}
+.hero .actions .simple-link:last-child {
+  color: var(--c-blue-soft, #7aa6ff);
+}
+.hero .actions .simple-link:last-child:hover {
+  color: #fff;
+}
+.contact-pathways {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 34px;
+}
+.contact-pathway {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 230px;
+  padding: clamp(20px, 3vw, 30px);
+  border: 1px solid #193d68;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #0c203b, #102d50 70%, #0a1a30);
+  color: #edf6ff;
+  box-shadow: 0 15px 38px #071a3540;
+}
+.contact-pathway__eyebrow {
+  color: #a8d5ff;
+  font: 700 10px/1.4 "Archivo", sans-serif;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.contact-pathway h3 {
+  margin: 14px 0 9px;
+  color: #f5f9ff;
+  font: 650 clamp(21px, 2.4vw, 29px)/1.08 "Archivo", sans-serif;
+  letter-spacing: -.045em;
+}
+.contact-pathway p {
+  max-width: 42ch;
+  margin: 0 0 24px;
+  color: #c3d5ed;
+  font-size: 14px;
+  line-height: 1.65;
+}
+.contact-pathway a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  margin-top: auto;
+  padding: 10px 15px;
+  border: 1px solid #8bbfff8a;
+  border-radius: 10px;
+  color: #f5f9ff;
+  font-size: 13px;
+  font-weight: 700;
+  transition: background .2s ease, border-color .2s ease, transform .2s ease;
+}
+.contact-pathway a:hover {
+  transform: translateY(-2px);
+  border-color: #c4e1ff;
+  background: #234d7c;
+}
+.contact-pathway a:focus-visible {
+  outline: 3px solid #0b294d;
+  outline-offset: 4px;
+}
+#contact .mail {
+  margin-top: 30px;
+}
+@media (max-width: 700px) {
+  .contact-pathways {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .contact-pathway {
+    min-height: 0;
+  }
+  .hero .actions .simple-link:last-child {
+    min-height: 42px;
+    display: inline-flex;
+    align-items: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-pathway a {
+    transition: none !important;
+  }
+  .contact-pathway a:hover {
+    transform: none;
+  }
+}
