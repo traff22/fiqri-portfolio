@@ -1,0 +1,166 @@
+/* PORTFOLIO SPACING SYSTEM
+   One spacing scale for the whole site. Keep the cinematic stage's internal
+   composition independent; this layer standardizes page gutters and section rhythm. */
+:root{
+  --page-gutter:clamp(20px,5vw,72px);
+  --section-space:clamp(88px,7.2vw,116px);
+  --section-gap:clamp(30px,3.6vw,48px);
+  --card-inset:clamp(21px,2.35vw,30px);
+}
+
+/* Shared page edge: nav, hero, all sections and footer line up. */
+.shell{
+  width:min(calc(100% - (var(--page-gutter) * 2)),var(--page,1200px));
+  max-width:var(--page,1200px);
+  margin-inline:auto;
+}
+.topinner.shell,.hero .shell,.section>.shell,.footer.shell,.footer-final-note.shell{
+  width:min(calc(100% - (var(--page-gutter) * 2)),var(--page,1200px));
+}
+
+/* Consistent vertical rhythm between major chapters. */
+.section{padding-block:var(--section-space)}
+.section-header{
+  align-items:flex-end;
+  gap:clamp(18px,3vw,42px);
+  margin:0 0 var(--section-gap);
+}
+.section-header>div{min-width:0}
+.section-header h2{margin:8px 0 0}
+.section-lead{margin:0;max-width:42ch;line-height:1.68}
+
+/* Hero: keep a deliberate gap between availability, headline and portrait. */
+.hero{padding-block:clamp(126px,11.5vw,154px) clamp(78px,7.2vw,96px)}
+.hero-top{margin-bottom:clamp(20px,2.4vw,32px)}
+.hero-grid{gap:clamp(34px,4.2vw,64px)}
+.hero .actions{column-gap:clamp(16px,2vw,26px);row-gap:14px}
+.producer-proof{margin-top:clamp(24px,2.6vw,32px);padding-top:18px;gap:14px 24px}
+
+/* Work gallery: clear separation between the intro, filters and project grid. */
+#work.section{padding-block:var(--section-space)}
+#work .section-header{margin-bottom:var(--section-gap)}
+#work .filterbar{margin-bottom:14px;gap:9px}
+#work .work-filter-status{margin:0 0 22px}
+#work .work-grid{
+  column-gap:clamp(18px,2vw,28px);
+  row-gap:clamp(22px,2.6vw,32px);
+}
+#work .work-grid>.gallery-column{gap:clamp(22px,2.6vw,32px)}
+#work .work-card{min-width:0}
+#work .work-meta{margin:15px 0 8px}
+
+/* Producer workflow and service cards use the same inner padding and grid rhythm. */
+.producer-approach.section{padding-block:var(--section-space)}
+.producer-process{gap:clamp(14px,1.7vw,20px)}
+.producer-step{padding:var(--card-inset);min-height:238px}
+.producer-step__label{margin:20px 0 10px}
+.producer-approach__note{margin-top:24px;padding:14px 18px}
+.expertise.section{padding-block:var(--section-space)}
+.expertise .crafts{
+  margin-top:0;
+  gap:clamp(26px,3vw,40px) clamp(28px,4vw,52px);
+}
+.craft{padding-top:24px;gap:18px}
+.craft--lead{gap:22px}
+.craft__work{gap:clamp(12px,1.5vw,18px)}
+.craft__clip{gap:7px}
+
+/* About: keep the studio, biography, career history and AI note aligned. */
+#about.section{padding-block:var(--section-space)}
+#about .about-grid{gap:clamp(38px,5vw,68px)}
+#about .career{margin-top:34px}
+#about .career-item{gap:clamp(16px,2vw,24px);padding:17px 0}
+#about .ai-note{
+  margin-top:clamp(42px,5.2vw,72px);
+  padding-top:clamp(22px,2.5vw,32px);
+}
+
+/* Contact: equal card insets, comfortable text measure and separated links. */
+#contact.section{padding-block:var(--section-space)}
+#contact .section-lead{max-width:58ch}
+#contact .contact-pathways{
+  margin-top:clamp(28px,3.3vw,40px);
+  gap:clamp(14px,1.8vw,20px);
+}
+#contact .contact-pathway{
+  min-height:220px;
+  padding:var(--card-inset);
+}
+#contact .contact-pathway h3{margin:16px 0 10px}
+#contact .contact-pathway p{margin-bottom:24px;line-height:1.7}
+#contact .mail{margin-top:34px}
+#contact .contact-connect{margin-top:24px}
+
+/* Footer and final note should feel like the same page, not a separate layout. */
+.footer.shell{padding-block:30px 34px;gap:18px 24px}
+.footer-final-note.shell{margin-inline:auto;padding-block:16px 28px}
+
+/* Tablet */
+@media(max-width:900px){
+  :root{
+    --page-gutter:clamp(22px,4.6vw,40px);
+    --section-space:clamp(76px,9vw,94px);
+    --section-gap:28px;
+  }
+  .hero{padding-block:116px 70px}
+  .hero-grid{gap:26px}
+  .producer-process{gap:14px}
+  .producer-step{min-height:218px}
+  #about .about-grid{gap:30px}
+}
+
+/* Mobile: one stable 18px gutter and a tighter, repeatable vertical scale. */
+@media(max-width:700px){
+  :root{
+    --page-gutter:18px;
+    --section-space:72px;
+    --section-gap:25px;
+    --card-inset:22px;
+  }
+  .hero{padding-block:104px 60px}
+  .hero-top{margin-bottom:20px}
+  .hero-grid{gap:20px}
+  .hero .actions{gap:14px}
+  .producer-proof{margin-top:22px;padding-top:16px;gap:13px 18px}
+  .section-header{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:11px;
+    margin-bottom:var(--section-gap);
+  }
+  .section-header h2{margin-top:5px}
+  .section-lead{max-width:48ch}
+  #work.section{padding-block:72px}
+  #work .section-header{margin-bottom:24px}
+  #work .filterbar{margin-bottom:9px}
+  #work .work-filter-status{margin-bottom:18px}
+  #work .work-grid{row-gap:20px;column-gap:16px}
+  #work .work-grid>.gallery-column{gap:20px}
+  .producer-process{grid-template-columns:1fr;gap:12px}
+  .producer-step{min-height:0;padding:21px}
+  .producer-step__label{margin:16px 0 8px}
+  .producer-approach__note{margin-top:18px;padding:12px 14px}
+  .expertise .crafts{gap:23px}
+  .craft{padding-top:19px;gap:14px}
+  .craft--lead{gap:17px}
+  .craft__work{gap:13px}
+  #about .about-grid{gap:24px}
+  #about .career{margin-top:26px}
+  #about .career-item{padding:15px 0;gap:10px}
+  #about .ai-note{margin-top:36px;padding-top:21px;gap:14px}
+  #contact .contact-pathways{margin-top:25px;gap:12px}
+  #contact .contact-pathway{min-height:0;padding:22px 20px}
+  #contact .contact-pathway h3{margin-top:13px}
+  #contact .contact-pathway p{margin-bottom:18px}
+  #contact .mail{margin-top:27px}
+  #contact .contact-connect{margin-top:20px}
+  .footer.shell{padding-block:24px 30px;gap:12px 16px}
+  .footer-final-note.shell{padding-block:12px 22px}
+}
+
+/* Small phones: keep the site edge and card insets proportional. */
+@media(max-width:420px){
+  :root{--page-gutter:16px;--card-inset:19px}
+  .hero{padding-block:98px 54px}
+  #contact .contact-pathway{padding:20px 18px}
+}
