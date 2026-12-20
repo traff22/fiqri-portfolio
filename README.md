@@ -1,8 +1,12 @@
+## Portfolio V2.1 — Creative Video Producer & Editor
+
+V2.1 sharpens the professional positioning from a tool-focused editor profile to a hands-on Creative Video Producer & Editor. The hero now states the role and value proposition directly, with proof points for experience, cross-border collaboration and format range. A new four-stage approach section explains how projects move from brief alignment and story shaping through capture/post-production to final delivery. Services now distinguish story development, on-location capture and post-production/motion. Employer and client contact paths reflect both full-time creative production roles and scoped video projects.
+
+The positioning is deliberately grounded in documented experience: narrative editing, short-form hooks, camera operation, B-roll and event coverage, motion graphics, remote feedback coordination and final delivery. It does not claim full production management of budgets, crews or large-scale shoots. No client performance metrics or unsupported production credits have been added. Chapter One's copy is also moved upward to remove the measured overlap with the film frame during scroll.
+
 ## Portfolio V2.0 — hiring and client clarity
 
-The V2.0 pass keeps the existing cinematic visual identity while making the site easier to understand and contact from. It updates the page title, description, Open Graph and Person metadata; enables indexing; adds `robots.txt` and `sitemap.xml`; clarifies full-time remote and freelance availability; creates separate employer and client contact paths; improves project summaries; and changes the Chapter One player to a curated widescreen excerpt sequence rather than presenting it as a finished 60-second reel. No client performance metrics or unsupported claims have been added.
-
-The site uses Indonesia rather than a city-specific location in its primary SEO copy. Update that if the public location should be more specific. A downloadable CV has not been added because no approved CV file was available in this repository.
+V2.0 added search metadata, indexing support, availability and employer/client contact paths while preserving the site's cinematic foundation. V2.1 builds on that pass with a clearer producer-led narrative and workflow.
 
 ## Editorial motion refinement — V1.8
 
