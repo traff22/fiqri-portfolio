@@ -362,6 +362,10 @@ dialog.portfolio-dialog[open]{animation:fiqri-dialog .25s ease-out both}
 .portfolio-dialog .video-player-frame.is-portrait iframe{
   width:316%;left:-108%;height:100%; /* crop centered vertical Shorts inside YouTube player */
 }
+/* Instagram and Drive embeds are already vertical: no crop, and room for
+   Instagram's own header above the reel. */
+.portfolio-dialog .video-player-frame.is-portrait.is-embed{aspect-ratio:9/19}
+.portfolio-dialog .video-player-frame.is-portrait.is-embed iframe{width:100%;left:0}
 .portfolio-dialog .video-awaiting{
   position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
   gap:10px;text-align:center;padding:25px

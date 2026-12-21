@@ -407,6 +407,7 @@ function openVideo(card,trigger){
  const wrapper=$(".video-player-frame",videoDialog);
  wrapper?.classList.toggle("is-portrait",card.dataset.format==="portrait");
  const media=$(".work-media",card);
+ wrapper?.classList.toggle("is-embed",EMBED_HOSTS.test((media?.dataset.embedSrc||"").trim()));
  const src=(media?.dataset.videoSrc||"").trim();
  const ytId=(media?.dataset.youtubeId||"").trim();
  const start=Math.max(0,Math.min(36000,Number(media?.dataset.youtubeStart)||0));
