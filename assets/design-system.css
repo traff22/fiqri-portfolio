@@ -244,7 +244,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--c-ice)!important;ou
 .craft.craft--wide{grid-column:1/-1}
 .craft.craft--wide .craft__work{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:640px){.craft.craft--wide .craft__work{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.craft.craft--wide{padding-bottom:clamp(40px,4.5vw,64px)}
+.craft.craft--wide{padding-bottom:calc(var(--slant,56px) * 1.6)}
 .craft__copy .craft__links{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;max-width:none;margin-top:16px;font-size:14px;line-height:1.5}
 .craft__links a,#about .ai-note__link{color:var(--c-blue-soft);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 @media(max-width:900px){
