@@ -160,7 +160,7 @@ Every editing app plays with J (back), K (stop), L (forward); tapping L again go
 
 ## Share card and icons
 
-- `assets/og-card.jpg` (1200×630): the title card (condensed name, Newsreader "stories worth feeling.", timeline with IN and OUT, the real portrait).
+- `assets/og-card.jpg` (1200×630): the title card (condensed name, Newsreader "I cut long-form, short-form and motion." (updated 2026-12-21), timeline with IN and OUT, the real portrait).
 - Icons: `favicon-32.png`, `icon-192.png`, `apple-touch-icon.png` ("FQ." with the cobalt dot).
 - All are rendered from `tools/og.html` with the site's fonts (`tools/render-brand.mjs`). Re-render after a name, tagline or palette change.
 - `noindex` stays until the owner approves publishing.
