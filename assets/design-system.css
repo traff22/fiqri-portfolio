@@ -240,6 +240,11 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--c-ice)!important;ou
 .craft__clip:hover .craft__frame{border-color:#9ec0ff80}
 .craft__name{font:600 14px/1.35 "Archivo",sans-serif;color:var(--c-text);margin-top:6px}
 .craft__kind{font-size:13px;color:var(--c-muted)}
+/* Fourth area, AI: full width under the other three, its three films in a row. */
+.craft.craft--wide{grid-column:1/-1}
+.craft.craft--wide .craft__work{grid-template-columns:repeat(3,minmax(0,1fr))}
+.craft__copy .craft__links{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:14px}
+.craft__links a,#about .ai-note__link{color:var(--c-blue-soft);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 @media(max-width:900px){
   .expertise .crafts{grid-template-columns:minmax(0,1fr)}
   .craft--lead{grid-row:auto}

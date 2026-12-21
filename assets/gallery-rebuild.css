@@ -184,11 +184,11 @@
   grid-column:auto!important;grid-row:auto!important
 }
 /* Reels stand in a consistent 9:16 editorial row; events are film banners 16:9. */
-#work[data-gallery-mode="reels"] .work-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+#work[data-gallery-mode="reels"] .work-grid,#work[data-gallery-mode="ai"] .work-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 #work[data-gallery-mode="event"] .work-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-#work[data-gallery-mode="reels"] .work-card,#work[data-gallery-mode="event"] .work-card{grid-column:auto!important;grid-row:auto!important}
-#work[data-gallery-mode="reels"] .work-meta{font-size:8px;bottom:57px}
-#work[data-gallery-mode="reels"] .work-titleline h3{font-size:clamp(15px,1.45vw,21px)!important}
+#work[data-gallery-mode="reels"] .work-card,#work[data-gallery-mode="ai"] .work-card,#work[data-gallery-mode="event"] .work-card{grid-column:auto!important;grid-row:auto!important}
+#work[data-gallery-mode="reels"] .work-meta,#work[data-gallery-mode="ai"] .work-meta{font-size:8px;bottom:57px}
+#work[data-gallery-mode="reels"] .work-titleline h3,#work[data-gallery-mode="ai"] .work-titleline h3{font-size:clamp(15px,1.45vw,21px)!important}
 
 /* All dialogs use one consistent width, clear information hierarchy, and native media. */
 dialog.portfolio-dialog{
@@ -398,7 +398,7 @@ body.modal-open{overflow:hidden!important}
   #work[data-gallery-mode="motion"] .work-grid{columns:2}
   #work[data-gallery-mode="longform"] .work-grid{columns:2}
   #work[data-gallery-mode="event"] .work-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  #work[data-gallery-mode="reels"] .work-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #work[data-gallery-mode="reels"] .work-grid,#work[data-gallery-mode="ai"] .work-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:640px){
   #work{padding-top:65px;padding-bottom:70px;--gallery-gap:9px}

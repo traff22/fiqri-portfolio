@@ -476,3 +476,11 @@ Reproduced in Playwright with a slow YouTube mock (1.4 s load, like the real pla
 **Owner:** "bwt gw di astronacci sudah selesai 20 nov kemaren jadi update timeline kerjanya".
 - About career list: PT Astronacci International now reads "2024 to 2026" (ended 20 Nov 2026), no longer "to now". No other copy claimed a current employer; the hero still says "Open to remote work".
 
+### 2026-12-21 (WIB): AI work in Selected Work, Services and About
+**Owner:** "gw mau nambahin di web portfolio gw ... tentang gw juga edit video dan kolaborasi sama ai untuk buat video", then agreed to the plan (AI filter in the gallery, a fourth area in Services, a link from About) with "Setuju coba tulis dan terapkan".
+- **Gallery:** new filter button **AI** (after Reels). Three cards, `data-categories="ai"`, not featured: `setelah-reda-01` (YouTube HV54gJc1zAU), `setelah-reda-02` (sHiCnoa54QM), `14daypilot-piston` (Instagram reel DfUq4ZIvL-7, posted by @14daypilot). Layout reuses the Reels grid (`#work[data-gallery-mode="ai"]`).
+- **Player:** `openVideo()` also plays `data-embed-src` in the dialog iframe, only for `https://www.instagram.com/` and `https://drive.google.com/` (`EMBED_HOSTS`), with `data-external-href` / `data-external-label` for the "Watch on Instagram ↗" link. YouTube and native clips are unchanged.
+- **Services:** fourth `.craft.craft--wide` spans both columns: copy from the owner's own words (MCP tools to After Effects/Premiere, about 2x faster short-form, Claude, Runway, Higgsfield) and links to Setelah Reda's four platforms; its three clips open the AI cards.
+- **About:** the "Working with AI" copy is unchanged; its last paragraph ends with "See the AI work ↓" (`a[data-show-filter="ai"]` switches the gallery to AI, then the anchor scrolls).
+- **Tests:** `ui-smoke` counts all 18, ai 3 (and screenshots the AI filter); `design-system-smoke` expects four crafts.
+
