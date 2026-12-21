@@ -71,6 +71,11 @@ function filterWork(kind){
  setGalleryMode(kind);
 }
 filters.forEach(button=>button.addEventListener("click",()=>{stopAllHoverPreviews();filterWork(button.dataset.filter)}));
+document.addEventListener("click",e=>{
+ const link=e.target.closest?.("a[data-show-filter]");
+ const button=link&&filters.find(b=>b.dataset.filter===link.dataset.showFilter);
+ if(button){stopAllHoverPreviews();filterWork(button.dataset.filter);}
+});
 filterWork("highlights");
 
 // Youtube posters are present in HTML, so thumbnails render even before this JS runs.
@@ -178,6 +183,7 @@ cards.forEach(card=>{
  card.addEventListener("focusout",()=>stopHoverPreview(card));
 });
 
+const EMBED_HOSTS=/^https:\/\/(www\.instagram\.com|drive\.google\.com)\//;
 const eventDialog=$("#event-dialog"),videoDialog=$("#video-dialog"),player=$("#video-player"),externalLink=$("#video-external-link"),waiting=$("#video-awaiting");
 let youtube=$("#youtube-player");
 const youtubeTemplate=youtube?.cloneNode(false)||null;
@@ -401,9 +407,11 @@ function openVideo(card,trigger){
  const wrapper=$(".video-player-frame",videoDialog);
  wrapper?.classList.toggle("is-portrait",card.dataset.format==="portrait");
  const media=$(".work-media",card);
+ wrapper?.classList.toggle("is-embed",EMBED_HOSTS.test((media?.dataset.embedSrc||"").trim()));
  const src=(media?.dataset.videoSrc||"").trim();
  const ytId=(media?.dataset.youtubeId||"").trim();
  const start=Math.max(0,Math.min(36000,Number(media?.dataset.youtubeStart)||0));
+ const embedSrc=(media?.dataset.embedSrc||"").trim();
  stopVideoPlayback();
  if(waiting)waiting.hidden=true;
  // User-supplied YouTube links play only on click. No heavyweight iframe before opening.
@@ -418,6 +426,17 @@ function openVideo(card,trigger){
    externalLink.href="https://www.youtube.com/watch?v="+ytId+(start>0?"&t="+start+"s":"");
    externalLink.hidden=false;
    externalLink.textContent="Watch on YouTube ↗";
+  }
+  openModal(videoDialog,trigger);
+ }else if(EMBED_HOSTS.test(embedSrc)&&youtubeTemplate){
+  // Instagram and Google Drive films play in their own embed, only on click.
+  const frame=newYoutubePlayer();
+  if(frame){frame.title=(card.dataset.title||"Portfolio video")+" player";frame.src=embedSrc;frame.hidden=false;}
+  const href=(media?.dataset.externalHref||"").trim();
+  if(externalLink&&EMBED_HOSTS.test(href)){
+   externalLink.href=href;
+   externalLink.hidden=false;
+   externalLink.textContent=media.dataset.externalLabel||"Watch the original ↗";
   }
   openModal(videoDialog,trigger);
  }else if(src){

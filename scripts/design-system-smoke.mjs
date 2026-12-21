@@ -111,7 +111,7 @@ try{
 
     // What I do: varied hierarchy, every craft backed by a real project.
     const crafts=await page.evaluate(()=>[...document.querySelectorAll(".craft")].map(c=>({lead:c.classList.contains("craft--lead"),clips:c.querySelectorAll("[data-open-project]").length})));
-    assert(crafts.length===3&&crafts[0].lead&&crafts.every(c=>c.clips>=1),name+": What I do lost its evidence "+JSON.stringify(crafts));
+    assert(crafts.length===4&&crafts[0].lead&&crafts.every(c=>c.clips>=1),name+": What I do lost its evidence "+JSON.stringify(crafts));
     const clip=page.locator('.craft [data-open-project="logistics-nine"]');
     await clip.scrollIntoViewIfNeeded();
     if(touch)await clip.tap();else await clip.click();

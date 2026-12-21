@@ -4,7 +4,7 @@ const browser = await chromium.launch({ headless: true, args: ["--no-sandbox"] }
 const origin = "http://127.0.0.1:4173";
 const report = [];
 const filters = {
-  highlights: 4, all: 15, event: 3, motion: 6, longform: 6, reels: 5
+  highlights: 4, all: 19, event: 3, motion: 6, longform: 6, reels: 5, ai: 4
 };
 function check(ok, reason) { if (!ok) throw new Error(reason); }
 function intersection(a,b){
@@ -126,7 +126,7 @@ for (const [viewport, device] of [
      const rightmost=Math.max(...tiles.map(t=>t.x+t.width));
      check(rightmost>=modeGrid.x+modeGrid.width-5,device+" motion: collage does not fill gallery width");
    }
-   if(filter==="highlights"||filter==="motion"){
+   if(filter==="highlights"||filter==="motion"||filter==="ai"){
      await page.locator("#work").screenshot({path:"screenshots/"+device+"-"+filter+".png"});
    }
  }
