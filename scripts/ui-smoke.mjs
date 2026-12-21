@@ -4,7 +4,7 @@ const browser = await chromium.launch({ headless: true, args: ["--no-sandbox"] }
 const origin = "http://127.0.0.1:4173";
 const report = [];
 const filters = {
-  highlights: 4, all: 18, event: 3, motion: 6, longform: 6, reels: 5, ai: 3
+  highlights: 4, all: 19, event: 3, motion: 6, longform: 6, reels: 5, ai: 4
 };
 function check(ok, reason) { if (!ok) throw new Error(reason); }
 function intersection(a,b){
