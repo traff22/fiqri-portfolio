@@ -47,7 +47,7 @@ It stays one identity. Daypart changes the light, not the brand.
   - Headlines are set **condensed (72%), bold, slightly tight**. Condensed grotesques are the voice of film posters and end credits, so the chapter headlines read like title cards.
   - Body and UI use normal width, where Archivo is an even, readable text face.
   - One family keeps the system consistent and the payload small.
-- **Newsreader Italic** (Production Type, OFL) is used only for the hero accent "worth feeling.". It is an editorial serif drawn for screens: the single human, handwritten-feeling note against the hard title cards.
+- **Newsreader Italic** (Production Type, OFL) is used only for the hero accent "short-form and motion." (was "worth feeling." until 2026-12-21). It is an editorial serif drawn for screens: the single human, handwritten-feeling note against the hard title cards.
 - Both are **self-hosted** in `assets/fonts/` and declared in `assets/design-system.css`, with the main Archivo file preloaded. The Google Fonts `@import` (a render-blocking third-party request) is gone.
 - Retired: Space Grotesk (a common AI-default display face), DM Sans, and the accidental Georgia fallback.
 
@@ -123,7 +123,7 @@ The opening titles play on the first open of a session (`assets/splash.css`, log
 - No em or en dashes in site copy. Project titles use a colon ("ADS Astronacci: Bitcoin Almanac 2025"). Years read "2024 to 2026"; use "to now" only for a role that is still current.
 - ↗ only on links that leave the site (email, WhatsApp, LinkedIn, YouTube). ↓ for in-page scrolls. Buttons get no arrow.
 - CTAs name the action: "See selected work", "Watch the showreel", "Start a project".
-- The owner's own lines are voice samples and stay as written: "Just a person who loves the art of life." (portrait back, alone, small, bottom-left corner) and "I make stories worth feeling."
+- The owner's own lines are voice samples and stay as written: "Just a person who loves the art of life." (portrait back, alone, small, bottom-left corner) and the hero "I cut long-form, short-form and motion." (owner's pick 2026-12-21, replacing "I make stories worth feeling.", which he felt read as AI copy)
 
 ## Mini Fiqri beyond the room
 
